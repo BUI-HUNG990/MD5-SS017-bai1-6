@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Sửa lịch trình</title>
+</head>
+<body>
+<h2>Sửa lịch trình</h2>
+<form th:action="@{'/schedules/edit/' + ${schedule.id}}"
+      th:object="${schedule}" method="post" enctype="multipart/form-data">
+
+    <label>Điểm đi:</label>
+    <input type="text" th:field="*{departure}" required/><br/>
+
+    <label>Thời gian đi:</label>
+    <input type="datetime-local" th:field="*{departureTime}" required/><br/>
+
+    <label>Điểm đến:</label>
+    <input type="text" th:field="*{arrival}" required/><br/>
+
+    <label>Thời gian đến:</label>
+    <input type="datetime-local" th:field="*{arrivalTime}" required/><br/>
+
+    <label>Giá vé:</label>
+    <input type="number" th:field="*{price}" step="1000" required/><br/>
+
+    <label>Số ghế trống:</label>
+    <input type="number" th:field="*{availableSeat}" required/><br/>
+
+    <label>Ảnh cũ:</label><br/>
+    <img th:src="${schedule.image}" width="200"/><br/>
+
+    <label>Chọn ảnh mới (nếu muốn thay):</label>
+    <input type="file" name="imageFile"/><br/><br/>
+
+    <button type="submit">Cập nhật</button>
+</form>
+</body>
+</html>

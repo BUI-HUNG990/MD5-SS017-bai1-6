@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Danh sách Bus</title></head>
+<body>
+<h1>Danh sách xe bus</h1>
+
+<a th:href="@{/buses/add}">Thêm mới Bus</a> |
+<a th:href="@{/auth/logout}">Logout</a>
+
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Biển số</th>
+        <th>Sức chứa</th>
+        <th>Loại ghế</th>
+    </tr>
+    <tr th:each="bus : ${busPage.content}">
+        <td th:text="${bus.id}"></td>
+        <td th:text="${bus.licensePlate}"></td>
+        <td th:text="${bus.capacity}"></td>
+        <td th:text="${bus.typeSeat}"></td>
+        <td>
+            <a th:href="@{'/buses/edit/' + ${bus.id}}">Sửa</a> |
+            <a th:href="@{'/buses/delete/' + ${bus.id}}"
+               onclick="return confirm('Bạn có chắc chắn muốn xóa bus này?')">Xóa</a>
+        </td>
+    </tr>
+</table>
+
+<div>
+    <span th:text="${busPage.number + 1}"></span> /
+    <span th:text="${busPage.totalPages}"></span>
+</div>
+
+<div>
+    <a th:if="${busPage.hasPrevious()}" th:href="@{/buses(page=${busPage.number - 1}, size=${busPage.size})}">Trang trước</a>
+    <a th:if="${busPage.hasNext()}" th:href="@{/buses(page=${busPage.number + 1}, size=${busPage.size})}">Trang sau</a>
+</div>
+</body>
+</html>

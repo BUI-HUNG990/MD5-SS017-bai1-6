@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Cập nhật Bus</title></head>
+<body>
+<h1>Cập nhật thông tin xe bus</h1>
+
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+<form th:action="@{'/buses/edit/' + ${bus.id}}" th:object="${bus}" method="post">
+    <label>Biển số:</label>
+    <input type="text" th:field="*{licensePlate}" required/><br/>
+
+    <label>Sức chứa:</label>
+    <input type="number" th:field="*{capacity}" required/><br/>
+
+    <label>Loại ghế:</label>
+    <select th:field="*{typeSeat}">
+        <option th:each="type : ${typeSeats}"
+                th:value="${type}"
+                th:text="${type}"
+                th:selected="${type == bus.typeSeat}"></option>
+    </select><br/>
+
+    <button type="submit">Cập nhật</button>
+</form>
+
+<p><a th:href="@{/buses}">Quay lại danh sách</a></p>
+</body>
+</html>

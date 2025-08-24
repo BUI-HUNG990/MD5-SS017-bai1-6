@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Schedule</title>
+</head>
+<body>
+<h1>Add New Schedule</h1>
+
+<form th:action="@{/schedules/add}" th:object="${schedule}" method="post" enctype="multipart/form-data">
+
+    <label>Bus:</label>
+    <select th:field="*{bus}">
+        <option th:each="bus : ${buses}"
+                th:value="${bus}"
+                th:text="${bus.licensePlate}">
+        </option>
+    </select><br/>
+
+    <label>Departure:</label>
+    <input type="text" th:field="*{departure}"/><br/>
+
+    <label>Departure Time:</label>
+    <input type="datetime-local" th:field="*{departureTime}"/><br/>
+
+    <label>Arrival:</label>
+    <input type="text" th:field="*{arrival}"/><br/>
+
+    <label>Arrival Time:</label>
+    <input type="datetime-local" th:field="*{arrivalTime}"/><br/>
+
+    <label>Image:</label>
+    <input type="file" name="file"/><br/>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

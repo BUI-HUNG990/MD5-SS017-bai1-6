@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Schedule List</title>
+</head>
+<body>
+<h1>Schedules</h1>
+<a th:href="@{/schedules/add}">Add New Schedule</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Bus</th>
+        <th>Departure</th>
+        <th>Departure Time</th>
+        <th>Arrival</th>
+        <th>Arrival Time</th>
+        <th>Price</th>
+        <th>Available Seat</th>
+        <th>Image</th>
+    </tr>
+    <tr th:each="schedule : ${schedules}">
+        <td th:text="${schedule.id}"></td>
+        <td th:text="${schedule.bus.licensePlate}"></td>
+        <td th:text="${schedule.departure}"></td>
+        <td th:text="${schedule.departureTime}"></td>
+        <td th:text="${schedule.arrival}"></td>
+        <td th:text="${schedule.arrivalTime}"></td>
+        <td th:text="${schedule.price}"></td>
+        <td th:text="${schedule.availableSeat}"></td>
+        <td><img th:src="${schedule.image}" width="100"/></td>
+    </tr>
+</table>
+</body>
+</html>
